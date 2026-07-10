@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manus Dei — Secure Payment Portal</title>
+<meta name="description" content="Secure deposit &amp; balance payments for confirmed Manus Dei yacht charters. Encrypted checkout powered by Stripe."/>
+<meta name="theme-color" content="#06121D"/>
+<meta name="robots" content="noindex"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://js.stripe.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/payment.css"/>
+<script src="https://js.stripe.com/v3/" defer></script>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="tb-logo">MANUS DEI</a>
+  <div class="tb-right">
+    <span class="tb-secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+      <span data-en="Secure Checkout" data-es="Pago Seguro">Secure Checkout</span>
+    </span>
+    <a class="tb-back" href="index.html" data-en="← Back to site" data-es="← Volver al sitio">← Back to site</a>
+    <button class="lang-btn" id="langToggle">ES</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="pay-head">
+    <p class="pay-eyebrow" data-en="Confirmed Charters" data-es="Charters Confirmados">Confirmed Charters</p>
+    <h1 class="pay-title" data-en="Secure Payment Portal" data-es="Portal de Pago Seguro">Secure Payment Portal</h1>
+    <div class="gold-rule"></div>
+    <p class="pay-sub" data-en="Settle the deposit or remaining balance for your confirmed voyage. This portal is separate from booking — reach it only once our team has confirmed your charter." data-es="Liquide el depósito o el saldo restante de su travesía confirmada. Este portal es independiente de la reserva — accede a él solo cuando nuestro equipo haya confirmado su charter.">Settle the deposit or remaining balance for your confirmed voyage. This portal is separate from booking — reach it only once our team has confirmed your charter.</p>
+  </div>
+
+  <div id="checkout" class="grid">
+    <!-- ORDER SUMMARY -->
+    <aside class="card" aria-label="Order summary">
+      <div class="card-label" data-en="Your Charter" data-es="Su Charter">Your Charter</div>
+      <div class="ref-row">
+        <span class="ref-label" data-en="Booking Reference" data-es="Referencia de Reserva">Booking Reference</span>
+        <span class="ref-val" id="sumRef">MD-0000</span>
+      </div>
+      <div class="sum-line"><span class="k" data-en="Vessel" data-es="Embarcación">Vessel</span><span class="v" id="sumVessel">—</span></div>
+      <div class="sum-line"><span class="k" data-en="Charter Date" data-es="Fecha">Charter Date</span><span class="v" id="sumDate">—</span></div>
+      <div class="sum-line"><span class="k" data-en="Experience" data-es="Experiencia">Experience</span><span class="v" id="sumType">—</span></div>
+      <div class="sum-divider"></div>
+      <div class="sum-line"><span class="k" data-en="Charter Total" data-es="Total del Charter">Charter Total</span><span class="v"><span id="sumTotal">$0</span> USD</span></div>
+      <div class="sum-line"><span class="k" data-en="Deposit (30%)" data-es="Depósito (30%)">Deposit (30%)</span><span class="v"><span id="sumDeposit">$0</span> USD</span></div>
+      <div class="sum-line"><span class="k" data-en="Balance Due" data-es="Saldo Restante">Balance Due</span><span class="v"><span id="sumBalance">$0</span> USD</span></div>
+
+      <div class="amount-choice" role="radiogroup" aria-label="Amount to pay">
+        <label class="amount-opt active" id="optDeposit">
+          <input type="radio" name="payChoice" value="deposit" checked/>
+          <span class="ao-k" data-en="Pay Deposit" data-es="Pagar Depósito">Pay Deposit</span>
+          <span class="ao-v" id="optDepositVal">$0</span>
+        </label>
+        <label class="amount-opt" id="optFull">
+          <input type="radio" name="payChoice" value="full"/>
+          <span class="ao-k" data-en="Pay In Full" data-es="Pagar Completo">Pay In Full</span>
+          <span class="ao-v" id="optFullVal">$0</span>
+        </label>
+      </div>
+
+      <div class="sum-divider"></div>
+      <div class="total-line">
+        <span class="k" data-en="Amount Due Now" data-es="Monto a Pagar Ahora">Amount Due Now</span>
+        <span class="v"><sup>$</sup><span id="dueNow">0</span></span>
+      </div>
+      <p class="balance-note" data-en="Amounts in USD. Your card is charged only for the amount shown above. Any remaining balance is due before departure." data-es="Montos en USD. Su tarjeta se cobra únicamente por el monto mostrado arriba. Cualquier saldo restante se paga antes de zarpar.">Amounts in USD. Your card is charged only for the amount shown above. Any remaining balance is due before departure.</p>
+    </aside>
+
+    <!-- PAYMENT FORM -->
+    <section class="card" aria-label="Payment details">
+      <div class="card-label" data-en="Payment Details" data-es="Datos de Pago">Payment Details</div>
+      <form id="payForm" novalidate>
+        <div class="field">
+          <label data-en="Cardholder Name" data-es="Nombre del Titular">Cardholder Name</label>
+          <input type="text" id="ccName" name="cardholder" placeholder="James Anderson" autocomplete="cc-name" required/>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="ccEmail" name="email" placeholder="james@example.com" autocomplete="email" required/>
+        </div>
+        <div class="field">
+          <label data-en="Card Details" data-es="Datos de la Tarjeta">Card Details</label>
+          <div id="card-element"></div>
+          <div id="card-errors" role="alert"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label data-en="Country" data-es="País">Country</label>
+            <input type="text" id="ccCountry" name="country" placeholder="Mexico" autocomplete="country-name"/>
+          </div>
+          <div class="field">
+            <label data-en="Postal Code" data-es="Código Postal">Postal Code</label>
+            <input type="text" id="ccZip" name="postal" placeholder="77500" autocomplete="postal-code"/>
+          </div>
+        </div>
+
+        <button type="submit" class="pay-btn" id="payBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          <span id="payBtnLabel" data-en="Pay $0 Securely" data-es="Pagar $0 de Forma Segura">Pay $0 Securely</span>
+        </button>
+        <div class="form-error" id="formError"></div>
+
+        <div class="methods">
+          <span class="methods-label" data-en="We accept" data-es="Aceptamos">We accept</span>
+          <span class="pm" title="Visa"><svg viewBox="0 0 40 24"><text x="9" y="16.3" font-family="Helvetica,Arial,sans-serif" font-style="italic" font-size="10.5" font-weight="700" fill="rgba(255,255,255,.8)">VISA</text></svg></span>
+          <span class="pm" title="Mastercard"><svg viewBox="0 0 40 24"><circle cx="17" cy="12" r="6.4" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.1"/><circle cx="23" cy="12" r="6.4" fill="none" stroke="#CBAD78" stroke-width="1.1"/></svg></span>
+          <span class="pm" title="American Express"><svg viewBox="0 0 40 24"><text x="7" y="15.5" font-family="Helvetica,Arial,sans-serif" font-size="6.4" font-weight="700" fill="rgba(255,255,255,.8)">AMEX</text></svg></span>
+          <span class="pm" title="Apple Pay"><svg viewBox="0 0 40 24"><text x="10" y="16" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" fill="rgba(255,255,255,.8)">Pay</text></svg></span>
+          <span class="pm" title="Google Pay"><svg viewBox="0 0 40 24"><text x="6.5" y="16" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" fill="rgba(255,255,255,.8)">GPay</text></svg></span>
+        </div>
+
+        <div class="trust">
+          <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span data-en="256-bit SSL encrypted" data-es="Cifrado SSL de 256 bits">256-bit SSL encrypted</span></span>
+          <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span data-en="Powered by Stripe" data-es="Procesado por Stripe">Powered by Stripe</span></span>
+          <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-en="PCI-DSS compliant" data-es="Cumple con PCI-DSS">PCI-DSS compliant</span></span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div id="confirm" class="card">
+    <svg class="check" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" stroke="#C9A96E" stroke-width="1.4"/>
+      <path d="M20 33.5 28.5 42 45 24" stroke="#E8D4A8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2 data-en="Payment Details Received — Thank You" data-es="Datos de Pago Recibidos — Gracias">Payment Details Received — Thank You</h2>
+    <div class="ref-badge" id="confRef">MD-0000</div>
+    <p id="confAmount" data-en="Your card was verified and your payment is being finalized securely." data-es="Su tarjeta fue verificada y su pago se está finalizando de forma segura.">Your card was verified and your payment is being finalized securely.</p>
+    <p data-en="A receipt and your final charter details are on their way to your inbox. Our concierge will confirm your meeting point and captain shortly." data-es="Un recibo y los detalles finales de su charter van en camino a su correo. Nuestro concierge confirmará en breve su punto de encuentro y capitán.">A receipt and your final charter details are on their way to your inbox. Our concierge will confirm your meeting point and captain shortly.</p>
+    <p class="sign" data-en="The sea awaits." data-es="El mar le espera.">The sea awaits.</p>
+  </div>
+</div>
+
+<footer>
+  <span data-en="© 2026 Cancun Yachting Company®. Encrypted payments handled by Stripe." data-es="© 2026 Cancun Yachting Company®. Pagos cifrados gestionados por Stripe.">© 2026 Cancun Yachting Company®. Encrypted payments handled by Stripe.</span>
+  &nbsp;·&nbsp; <a href="mailto:manusdeiyachtcharters@gmail.com">manusdeiyachtcharters@gmail.com</a>
+</footer>
+
+<script src="js/payment.js" defer></script>
+</body>
+</html>

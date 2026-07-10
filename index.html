@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manus Dei – Yacht Charters & Private Sea Expeditions</title>
+<meta name="description" content="Manus Dei — private luxury yacht charters in Cancún &amp; Isla Mujeres. Four exceptional vessels, curated Caribbean routes, gourmet catering, and bespoke sea expeditions."/>
+<meta name="theme-color" content="#0A0A0A"/>
+<meta property="og:title" content="Manus Dei – Luxury Yacht Charters, Cancún"/>
+<meta property="og:description" content="Private yacht charters &amp; sea expeditions across Cancún and Isla Mujeres. Begin your voyage."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1200&q=80"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://images.unsplash.com"/>
+<link rel="preconnect" href="https://videos.pexels.com"/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link rel="dns-prefetch" href="https://unpkg.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500&family=Inter:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ══════════════ CONTINUOUS OCEAN — ONE fixed video, ONE source, behind the whole voyage ══════════════ -->
+<div id="ocean-bg" aria-hidden="true">
+  <!-- Single hero/background video. Source is attached by JS once, then faded in on 'playing'.
+       No poster and no still image are used here, so no previous frame or placeholder can flash. -->
+  <video id="ocean-vid" muted loop playsinline preload="auto"></video>
+  <div id="ocean-grade"></div>
+</div>
+
+<!-- Branded loading veil — a calm navy hush with a gold shimmer, shown only until the hero video is ready. -->
+<div id="heroLoader" aria-hidden="true">
+  <div class="hl-mark">MANUS DEI</div>
+  <div class="hl-bar"><i></i></div>
+</div>
+
+<!-- ══════════════ HAMBURGER OVERLAY — frosted full-screen menu ══════════════ -->
+<div class="hamburger-overlay" id="hamburgerOverlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="ham-scrim"></div>
+  <div class="ham-inner">
+    <div class="ham-cols">
+      <div class="ham-col">
+        <span class="ham-label" data-en="Explore" data-es="Explorar">Explore</span>
+        <nav class="hamburger-menu-nav">
+          <a href="#fleet" onclick="closeMenu()" data-en="Fleet" data-es="Flota">Fleet</a>
+          <a href="#destinations" onclick="closeMenu()" data-en="Destinations" data-es="Destinos">Destinations</a>
+          <a href="#gallery" onclick="closeMenu()" data-en="Gallery" data-es="Galería">Gallery</a>
+          <a href="#experiences" onclick="closeMenu()" data-en="Experiences" data-es="Experiencias">Experiences</a>
+          <a href="#catering" onclick="closeMenu()" data-en="Catering" data-es="Gastronomía">Catering</a>
+          <a href="#quote" onclick="closeMenu()" data-en="Request a Charter" data-es="Solicitar un Charter">Request a Charter</a>
+        </nav>
+      </div>
+      <div class="ham-col">
+        <span class="ham-label" data-en="Services" data-es="Servicios">Services</span>
+        <nav class="hamburger-menu-nav secondary">
+          <a href="#weddings" onclick="closeMenu()" data-en="Weddings" data-es="Bodas">Weddings</a>
+          <a href="#events" onclick="closeMenu()" data-en="Events & Functions" data-es="Eventos y Funciones">Events &amp; Functions</a>
+          <a href="#vip-transfers" onclick="closeMenu()" data-en="VIP Transfers" data-es="Traslados VIP">VIP Transfers</a>
+          <a href="#waverunners" onclick="closeMenu()" data-en="Waverunners" data-es="Motos de Agua">Waverunners</a>
+          <a href="#medical-tourism" onclick="closeMenu()" data-en="Medical Tourism" data-es="Turismo Médico">Medical Tourism</a>
+        </nav>
+      </div>
+    </div>
+
+    <a class="ham-pay" href="payment.html" data-en="Pay a Deposit" data-es="Pagar un Depósito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span data-en="Pay a Deposit" data-es="Pagar un Depósito">Pay a Deposit</span>
+    </a>
+
+    <div class="ham-footer">
+      <a class="ham-footer-mail" href="mailto:manusdeiyachtcharters@gmail.com">manusdeiyachtcharters@gmail.com</a>
+      <div class="ham-footer-social">
+        <a href="https://www.instagram.com/manus.dei.yachtcharters" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61590831866731" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.tiktok.com/@manus.dei.yachtcharters" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">MANUS DEI</a>
+  <div class="nav-links">
+    <a href="#fleet" data-en="Fleet" data-es="Flota">Fleet</a>
+    <a href="#destinations" data-en="Destinations" data-es="Destinos">Destinations</a>
+    <a href="#gallery" data-en="Gallery" data-es="Galería">Gallery</a>
+    <a href="#experiences" data-en="Experiences" data-es="Experiencias">Experiences</a>
+    <a href="#catering" data-en="Catering" data-es="Gastronomía">Catering</a>
+    <a href="#quote" data-en="Book" data-es="Reservar">Book</a>
+    <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" id="langToggle">ES</button>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <!-- The single fixed ocean video (#ocean-vid) shows through the transparent hero.
+       No per-hero video, poster, fallback still, or tint layer — so nothing can flash before it. -->
+  <!-- Dark gradient overlay — fades seamlessly into the section below -->
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="compass-wrap">
+      <svg id="compass" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer rings -->
+        <circle cx="80" cy="80" r="76" stroke="#C9A96E" stroke-width="1.2" opacity=".9"/>
+        <circle cx="80" cy="80" r="69" stroke="#C9A96E" stroke-width="0.5" opacity=".45"/>
+        <!-- Cardinal letters -->
+        <text x="80" y="14" text-anchor="middle" fill="#E8D4A8" font-family="Cormorant Garamond,serif" font-size="13" font-weight="600">N</text>
+        <text x="80" y="153" text-anchor="middle" fill="#C9A96E" font-family="Cormorant Garamond,serif" font-size="11" font-weight="400">S</text>
+        <text x="148" y="84" text-anchor="middle" fill="#C9A96E" font-family="Cormorant Garamond,serif" font-size="11" font-weight="400">E</text>
+        <text x="12" y="84" text-anchor="middle" fill="#C9A96E" font-family="Cormorant Garamond,serif" font-size="11" font-weight="400">W</text>
+        <!-- Tick marks -->
+        <g stroke="#C9A96E" stroke-width="1" opacity=".7">
+          <line x1="80" y1="20" x2="80" y2="30"/>
+          <line x1="80" y1="130" x2="80" y2="140"/>
+          <line x1="20" y1="80" x2="30" y2="80"/>
+          <line x1="130" y1="80" x2="140" y2="80"/>
+        </g>
+        <g stroke="#C9A96E" stroke-width="0.6" opacity=".4">
+          <line x1="103.6" y1="26.4" x2="101" y2="30.5"/>
+          <line x1="56.4" y1="133.6" x2="59" y2="129.5"/>
+          <line x1="133.6" y1="56.4" x2="129.5" y2="59"/>
+          <line x1="26.4" y1="103.6" x2="30.5" y2="101"/>
+          <line x1="133.6" y1="103.6" x2="129.5" y2="101"/>
+          <line x1="26.4" y1="56.4" x2="30.5" y2="59"/>
+          <line x1="103.6" y1="133.6" x2="101" y2="129.5"/>
+          <line x1="56.4" y1="26.4" x2="59" y2="30.5"/>
+        </g>
+        <!-- Diagonal guide lines -->
+        <g stroke="#C9A96E" stroke-width="0.4" opacity=".25">
+          <line x1="80" y1="80" x2="134" y2="26"/>
+          <line x1="80" y1="80" x2="26" y2="134"/>
+          <line x1="80" y1="80" x2="134" y2="134"/>
+          <line x1="80" y1="80" x2="26" y2="26"/>
+        </g>
+        <!-- North needle — bright, bold -->
+        <path d="M80 24 L85.5 76 L80 70 L74.5 76 Z" fill="#E8D4A8"/>
+        <!-- South needle — darker -->
+        <path d="M80 136 L85.5 84 L80 90 L74.5 84 Z" fill="#8A6830"/>
+        <!-- East needle -->
+        <path d="M136 80 L84 85.5 L90 80 L84 74.5 Z" fill="#8A6830"/>
+        <!-- West needle -->
+        <path d="M24 80 L76 85.5 L70 80 L76 74.5 Z" fill="#8A6830"/>
+        <!-- Center -->
+        <circle cx="80" cy="80" r="7" fill="#C9A96E"/>
+        <circle cx="80" cy="80" r="4.5" fill="#0A0A0A"/>
+        <circle cx="80" cy="80" r="2" fill="#E8D4A8"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">MANUS DEI</h1>
+    <p class="hero-sub" data-en="Yacht Charters & Private Sea Expeditions" data-es="Charters de Yate & Expediciones Marítimas Privadas">Yacht Charters & Private Sea Expeditions</p>
+    <p class="hero-tagline" data-en="Begin Your Voyage — Speak with our charter team to plan your private yacht experience." data-es="Comienza Tu Travesía — Habla con nuestro equipo para planificar tu experiencia privada en yate.">Begin Your Voyage — Speak with our charter team to plan your private yacht experience.</p>
+    <a href="#quote" class="btn-gold" data-en="Request a Charter" data-es="Solicitar un Charter">Request a Charter</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span data-en="Scroll" data-es="Desplazar">Scroll</span>
+  </div>
+</section>
+
+<!-- ══════════════ PHILOSOPHY ══════════════ -->
+<section id="philosophy">
+  <p class="section-eyebrow" data-en="Our Philosophy" data-es="Nuestra Filosofía">Our Philosophy</p>
+  <h2 class="section-title" data-en="The Sea, Curated for the Few" data-es="El Mar, Curado para los Pocos">The Sea, Curated for the Few</h2>
+  <div class="gold-rule center"></div>
+  <p data-en="Manus Dei exists for those who refuse the ordinary. Every charter is a private commission — a bespoke journey across Caribbean waters, designed around your time, your guests, and your vision of the perfect voyage." data-es="Manus Dei existe para quienes rechazan lo ordinario. Cada charter es una comisión privada — un viaje a medida por las aguas del Caribe, diseñado en torno a tu tiempo, tus invitados y tu visión del viaje perfecto.">Manus Dei exists for those who refuse the ordinary. Every charter is a private commission — a bespoke journey across Caribbean waters, designed around your time, your guests, and your vision of the perfect voyage.</p>
+</section>
+
+<!-- ══════════════ FLEET ══════════════ -->
+<section id="fleet">
+  <div class="fleet-header">
+    <p class="section-eyebrow" data-en="Our Fleet" data-es="Nuestra Flota">Our Fleet</p>
+    <div class="fleet-count">04</div>
+    <h2 class="section-title" data-en="Vessels Available" data-es="Embarcaciones Disponibles">Vessels Available</h2>
+    <div class="gold-rule center"></div>
+    <p style="max-width:520px;margin:0 auto;color:rgba(255,255,255,.5);font-size:.85rem" data-en="Each vessel is maintained to the highest maritime standards, crewed by certified professionals, and outfitted for an uncompromising experience at sea." data-es="Cada embarcación es mantenida a los más altos estándares marítimos, tripulada por profesionales certificados y equipada para una experiencia incomparable en el mar.">Each vessel is maintained to the highest maritime standards, crewed by certified professionals, and outfitted for an uncompromising experience at sea.</p>
+  </div>
+  <div class="fleet-grid">
+
+    <!-- Vessel 1 -->
+    <div class="vessel-card">
+      <img class="vessel-img" src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=800&q=80" alt="Estrella del Mar" loading="lazy" decoding="async"/>
+      <div class="vessel-info">
+        <div class="vessel-name">Estrella del Mar</div>
+        <div class="vessel-type" data-en="Luxury Motor Yacht" data-es="Yate a Motor de Lujo">Luxury Motor Yacht</div>
+        <div class="vessel-specs">
+          <div class="spec-item"><div class="spec-label" data-en="Length" data-es="Eslora">Length</div><div class="spec-val">52 ft</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Guests" data-es="Invitados">Guests</div><div class="spec-val">12</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Cabins" data-es="Cabinas">Cabins</div><div class="spec-val">3</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Speed" data-es="Velocidad">Speed</div><div class="spec-val">28 kts</div></div>
+        </div>
+        <div class="vessel-amenities">
+          <span class="amenity-tag" data-en="Sun Deck" data-es="Cubierta Solar">Sun Deck</span>
+          <span class="amenity-tag" data-en="Water Toys" data-es="Juguetes Acuáticos">Water Toys</span>
+          <span class="amenity-tag" data-en="Full Bar" data-es="Bar Completo">Full Bar</span>
+          <span class="amenity-tag" data-en="Sound System" data-es="Sistema de Sonido">Sound System</span>
+          <span class="amenity-tag">A/C</span>
+          <span class="amenity-tag" data-en="Snorkel Gear" data-es="Equipo de Snorkel">Snorkel Gear</span>
+        </div>
+        <div class="charter-opts">
+          <span class="charter-tag" data-en="Half Day" data-es="Medio Día">Half Day</span>
+          <span class="charter-tag" data-en="Full Day" data-es="Día Completo">Full Day</span>
+          <span class="charter-tag" data-en="Sunset" data-es="Atardecer">Sunset</span>
+          <span class="charter-tag" data-en="Overnight" data-es="Nocturno">Overnight</span>
+        </div>
+        <div class="vessel-video">
+          <div class="video-thumb" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+            <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=400&q=60" alt="Video preview" loading="lazy" decoding="async"/>
+            <div class="play-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vessel 2 -->
+    <div class="vessel-card">
+      <img class="vessel-img" src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=800&q=80" alt="Mar de Dios" loading="lazy" decoding="async"/>
+      <div class="vessel-info">
+        <div class="vessel-name">Mar de Dios</div>
+        <div class="vessel-type" data-en="Sailing Catamaran" data-es="Catamarán de Vela">Sailing Catamaran</div>
+        <div class="vessel-specs">
+          <div class="spec-item"><div class="spec-label" data-en="Length" data-es="Eslora">Length</div><div class="spec-val">45 ft</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Guests" data-es="Invitados">Guests</div><div class="spec-val">14</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Cabins" data-es="Cabinas">Cabins</div><div class="spec-val">4</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Speed" data-es="Velocidad">Speed</div><div class="spec-val">12 kts</div></div>
+        </div>
+        <div class="vessel-amenities">
+          <span class="amenity-tag" data-en="Trampolines" data-es="Trampolines">Trampolines</span>
+          <span class="amenity-tag" data-en="Paddleboards" data-es="Tablas de Paddle">Paddleboards</span>
+          <span class="amenity-tag" data-en="Full Bar" data-es="Bar Completo">Full Bar</span>
+          <span class="amenity-tag" data-en="Bluetooth Audio" data-es="Audio Bluetooth">Bluetooth Audio</span>
+          <span class="amenity-tag" data-en="Kayaks" data-es="Kayaks">Kayaks</span>
+        </div>
+        <div class="charter-opts">
+          <span class="charter-tag" data-en="Half Day" data-es="Medio Día">Half Day</span>
+          <span class="charter-tag" data-en="Full Day" data-es="Día Completo">Full Day</span>
+          <span class="charter-tag" data-en="Island Hop" data-es="Isla a Isla">Island Hop</span>
+        </div>
+        <div class="vessel-video">
+          <div class="video-thumb" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+            <img src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=400&q=60" alt="Video preview" loading="lazy" decoding="async"/>
+            <div class="play-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vessel 3 -->
+    <div class="vessel-card">
+      <img class="vessel-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80" alt="Cielo Azul" loading="lazy" decoding="async"/>
+      <div class="vessel-info">
+        <div class="vessel-name">Cielo Azul</div>
+        <div class="vessel-type" data-en="Sport Fishing & Day Charter" data-es="Pesca Deportiva & Charter Diurno">Sport Fishing & Day Charter</div>
+        <div class="vessel-specs">
+          <div class="spec-item"><div class="spec-label" data-en="Length" data-es="Eslora">Length</div><div class="spec-val">38 ft</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Guests" data-es="Invitados">Guests</div><div class="spec-val">8</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Cabins" data-es="Cabinas">Cabins</div><div class="spec-val">1</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Speed" data-es="Velocidad">Speed</div><div class="spec-val">32 kts</div></div>
+        </div>
+        <div class="vessel-amenities">
+          <span class="amenity-tag" data-en="Fishing Gear" data-es="Equipo de Pesca">Fishing Gear</span>
+          <span class="amenity-tag" data-en="Live Bait" data-es="Carnada Viva">Live Bait</span>
+          <span class="amenity-tag" data-en="Fish Finder" data-es="Localizador">Fish Finder</span>
+          <span class="amenity-tag" data-en="Coolers" data-es="Hieleras">Coolers</span>
+          <span class="amenity-tag">VHF Radio</span>
+        </div>
+        <div class="charter-opts">
+          <span class="charter-tag" data-en="Half Day" data-es="Medio Día">Half Day</span>
+          <span class="charter-tag" data-en="Full Day" data-es="Día Completo">Full Day</span>
+          <span class="charter-tag" data-en="Deep Sea" data-es="Alta Mar">Deep Sea</span>
+        </div>
+        <div class="vessel-video">
+          <div class="video-thumb" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=60" alt="Video preview" loading="lazy" decoding="async"/>
+            <div class="play-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vessel 4 -->
+    <div class="vessel-card">
+      <img class="vessel-img" src="https://images.unsplash.com/photo-1622396636975-c1b5c89ebb42?w=800&q=80" alt="Divina Gracia" loading="lazy" decoding="async"/>
+      <div class="vessel-info">
+        <div class="vessel-name">Divina Gracia</div>
+        <div class="vessel-type" data-en="Premium Expedition Yacht" data-es="Yate de Expedición Premium">Premium Expedition Yacht</div>
+        <div class="vessel-specs">
+          <div class="spec-item"><div class="spec-label" data-en="Length" data-es="Eslora">Length</div><div class="spec-val">68 ft</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Guests" data-es="Invitados">Guests</div><div class="spec-val">18</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Cabins" data-es="Cabinas">Cabins</div><div class="spec-val">5</div></div>
+          <div class="spec-item"><div class="spec-label" data-en="Speed" data-es="Velocidad">Speed</div><div class="spec-val">22 kts</div></div>
+        </div>
+        <div class="vessel-amenities">
+          <span class="amenity-tag" data-en="Sky Lounge" data-es="Salón Panorámico">Sky Lounge</span>
+          <span class="amenity-tag" data-en="Jacuzzi" data-es="Jacuzzi">Jacuzzi</span>
+          <span class="amenity-tag" data-en="Dive Platform" data-es="Plataforma de Buceo">Dive Platform</span>
+          <span class="amenity-tag" data-en="Jet Skis" data-es="Motos Acuáticas">Jet Skis</span>
+          <span class="amenity-tag" data-en="Full Kitchen" data-es="Cocina Completa">Full Kitchen</span>
+          <span class="amenity-tag">Wi-Fi</span>
+        </div>
+        <div class="charter-opts">
+          <span class="charter-tag" data-en="Full Day" data-es="Día Completo">Full Day</span>
+          <span class="charter-tag" data-en="Multi-Day" data-es="Varios Días">Multi-Day</span>
+          <span class="charter-tag" data-en="Corporate" data-es="Corporativo">Corporate</span>
+          <span class="charter-tag" data-en="Wedding" data-es="Boda">Wedding</span>
+        </div>
+        <div class="vessel-video">
+          <div class="video-thumb" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+            <img src="https://images.unsplash.com/photo-1622396636975-c1b5c89ebb42?w=400&q=60" alt="Video preview" loading="lazy" decoding="async"/>
+            <div class="play-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /fleet-grid -->
+</section>
+
+<!-- Video Modal -->
+<div id="videoModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9000;align-items:center;justify-content:center">
+  <button onclick="closeVideoModal()" style="position:absolute;top:20px;right:28px;background:none;border:none;color:var(--white);font-size:2rem;cursor:pointer;line-height:1">×</button>
+  <iframe id="videoFrame" width="800" height="450" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="width:100%;max-width:95vw;height:auto;max-height:80vh;aspect-ratio:16/9"></iframe>
+</div>
+
+<!-- ══════════════ DESTINATIONS ══════════════ -->
+<!-- ══════════════ YACHT COMPARISON ══════════════ -->
+<section id="compare" class="lux-section alt">
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Side by Side" data-es="Lado a Lado">Side by Side</p>
+    <h2 class="section-title" data-en="Compare the Fleet" data-es="Compare la Flota">Compare the Fleet</h2>
+    <div class="gold-rule center"></div>
+  </div>
+  <div class="cmp-scroll glass" data-glass>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th data-en="Feature" data-es="Característica">Feature</th>
+          <th>Estrella del Mar</th><th>Mar de Dios</th><th>Cielo Azul</th><th>Divina Gracia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td data-en="Guests" data-es="Invitados">Guests</td><td>12</td><td>14</td><td>8</td><td>18</td></tr>
+        <tr><td data-en="Cabins" data-es="Cabinas">Cabins</td><td>3</td><td>4</td><td>1</td><td>5</td></tr>
+        <tr><td data-en="Length" data-es="Eslora">Length</td><td>52 ft</td><td>45 ft</td><td>38 ft</td><td>68 ft</td></tr>
+        <tr><td data-en="Jet Ski" data-es="Moto Acuática">Jet Ski</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-yes">✓</td></tr>
+        <tr><td data-en="Jacuzzi" data-es="Jacuzzi">Jacuzzi</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-yes">✓</td></tr>
+        <tr><td data-en="Snorkel Gear" data-es="Equipo de Snorkel">Snorkel Gear</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td><td class="cmp-no">✗</td><td class="cmp-yes">✓</td></tr>
+        <tr><td data-en="Full Bar" data-es="Bar Completo">Full Bar</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td><td class="cmp-no">✗</td><td class="cmp-yes">✓</td></tr>
+        <tr><td data-en="Fishing Gear" data-es="Equipo de Pesca">Fishing Gear</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-yes">✓</td><td class="cmp-no">✗</td></tr>
+        <tr><td data-en="Overnight Charter" data-es="Charter Nocturno">Overnight Charter</td><td class="cmp-yes">✓</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-yes">✓</td></tr>
+        <tr><td>Wi-Fi</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-no">✗</td><td class="cmp-yes">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cmp-note" data-en="Every charter includes certified crew, fuel, insurance, and marina fees." data-es="Cada charter incluye tripulación certificada, combustible, seguro y cuotas de marina.">Every charter includes certified crew, fuel, insurance, and marina fees.</p>
+</section>
+
+<!-- ══════════════ 360° VIRTUAL TOUR ══════════════ -->
+<section id="tour" class="lux-section">
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Step Aboard" data-es="Suba a Bordo">Step Aboard</p>
+    <h2 class="section-title tour-title" data-en="360° Virtual Tour" data-es="Recorrido Virtual 360°">360° Virtual Tour</h2>
+    <div class="gold-rule center"></div>
+    <p style="max-width:480px;margin:14px auto 0;color:rgba(255,255,255,.5);font-size:.85rem" data-en="Drag to look around each area of Divina Gracia before you ever leave the dock." data-es="Arrastre para explorar cada área de Divina Gracia antes de zarpar.">Drag to look around each area of Divina Gracia before you ever leave the dock.</p>
+  </div>
+  <div class="tour-wrap">
+    <div class="tour-tabs">
+      <button class="tour-tab active" data-pano="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=2000&q=80" data-en="Main Deck" data-es="Cubierta Principal">Main Deck</button>
+      <button class="tour-tab" data-pano="https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=2000&q=80" data-en="Flybridge" data-es="Flybridge">Flybridge</button>
+      <button class="tour-tab" data-pano="https://images.unsplash.com/photo-1578645510447-e20b4311e3ce?w=2000&q=80" data-en="Cabins" data-es="Cabinas">Cabins</button>
+      <button class="tour-tab" data-pano="https://images.unsplash.com/photo-1559632268-d5fc0ee6b8dd?w=2000&q=80" data-en="Bow" data-es="Proa">Bow</button>
+      <button class="tour-tab" data-pano="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=2000&q=80" data-en="Jacuzzi" data-es="Jacuzzi">Jacuzzi</button>
+    </div>
+    <div class="tour-view" id="tourView" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=2000&q=80')">
+      <span class="tour-badge">360°</span>
+      <div class="tour-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3"/></svg>
+        <span data-en="Drag to explore" data-es="Arrastre para explorar">Drag to explore</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ GALLERY — Luxury Interactive Experience ══════════════ -->
+<section id="gallery" class="lux-section alt">
+  <div class="palm-decor left"><svg viewBox="0 0 100 120" fill="none" stroke="#C9A96E" stroke-width="1"><path d="M50 120V52M50 52C42 30 22 22 6 26M50 52C40 36 20 34 8 44M50 52C56 28 78 20 94 26M50 52C60 36 82 36 92 48M50 52C48 26 56 8 70 2M50 52C46 24 36 10 24 6"/></svg></div>
+  <div class="palm-decor right"><svg viewBox="0 0 100 120" fill="none" stroke="#C9A96E" stroke-width="1"><path d="M50 120V52M50 52C42 30 22 22 6 26M50 52C40 36 20 34 8 44M50 52C56 28 78 20 94 26M50 52C60 36 82 36 92 48M50 52C48 26 56 8 70 2M50 52C46 24 36 10 24 6"/></svg></div>
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Moments at Sea" data-es="Momentos en el Mar">Moments at Sea</p>
+    <h2 class="section-title" data-en="The Gallery" data-es="La Galería">The Gallery</h2>
+    <div class="gold-rule center"></div>
+    <p class="gal-intro" data-en="A cinematic look at the Manus Dei experience — the vessels, the water, and the quiet luxury of a day that belongs entirely to you." data-es="Una mirada cinematográfica a la experiencia Manus Dei — las embarcaciones, el agua y el lujo silencioso de un día que le pertenece por completo.">A cinematic look at the Manus Dei experience — the vessels, the water, and the quiet luxury of a day that belongs entirely to you.</p>
+  </div>
+
+  <!-- 1 · FEATURED HERO IMAGE -->
+  <figure class="gal-featured lb-item" data-full="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=2400&q=85" data-cap-en="Divina Gracia at anchor — Isla Mujeres" data-cap-es="Divina Gracia fondeada — Isla Mujeres">
+    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80"
+         srcset="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80 1200w, https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=2000&q=82 2000w"
+         sizes="(max-width:1100px) 92vw, 1100px" alt="Luxury yacht at anchor in turquoise Caribbean water" loading="lazy" decoding="async"/>
+    <div class="gal-featured-scrim"></div>
+    <figcaption>
+      <span class="gf-eyebrow" data-en="Featured" data-es="Destacado">Featured</span>
+      <span class="gf-title" data-en="At Anchor, Isla Mujeres" data-es="Fondeados, Isla Mujeres">At Anchor, Isla Mujeres</span>
+    </figcaption>
+    <span class="gal-view" aria-hidden="true"><i></i><i></i></span>
+  </figure>
+
+  <!-- 2 · BENTO GRID -->
+  <div class="gal-bento">
+    <figure class="bento-tile b-tall lb-item" data-full="https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1800&q=85" data-cap-en="Golden hour on the flybridge" data-cap-es="Hora dorada en el flybridge">
+      <img src="https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=800&q=80" alt="Yacht deck at golden hour" loading="lazy" decoding="async"/>
+      <span class="bento-cap" data-en="Golden Hour" data-es="Hora Dorada">Golden Hour</span>
+    </figure>
+    <figure class="bento-tile b-wide lb-item" data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2000&q=85" data-cap-en="Playa Norte, Isla Mujeres" data-cap-es="Playa Norte, Isla Mujeres">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000&q=80" alt="Turquoise Caribbean shoreline" loading="lazy" decoding="async"/>
+      <span class="bento-cap" data-en="Caribbean Blue" data-es="Azul Caribe">Caribbean Blue</span>
+    </figure>
+    <figure class="bento-tile lb-item" data-full="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=1600&q=85" data-cap-en="Champagne on deck" data-cap-es="Champán en cubierta">
+      <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=700&q=80" alt="Champagne served on deck" loading="lazy" decoding="async"/>
+      <span class="bento-cap" data-en="Champagne Service" data-es="Servicio de Champán">Champagne Service</span>
+    </figure>
+    <figure class="bento-tile lb-item" data-full="https://images.unsplash.com/photo-1468413253725-0d5181091126?w=1600&q=85" data-cap-en="Snorkeling the barrier reef" data-cap-es="Snorkel en el arrecife">
+      <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?w=700&q=80" alt="Snorkeling in clear reef water" loading="lazy" decoding="async"/>
+      <span class="bento-cap" data-en="Beneath the Surface" data-es="Bajo la Superficie">Beneath the Surface</span>
+    </figure>
+    <figure class="bento-tile b-wide lb-item" data-full="https://images.unsplash.com/photo-1559632268-d5fc0ee6b8dd?w=2000&q=85" data-cap-en="Bow to the open sea" data-cap-es="Proa hacia el mar abierto">
+      <img src="https://images.unsplash.com/photo-1559632268-d5fc0ee6b8dd?w=1000&q=80" alt="Yacht bow facing the open sea" loading="lazy" decoding="async"/>
+      <span class="bento-cap" data-en="Open Water" data-es="Mar Abierto">Open Water</span>
+    </figure>
+  </div>
+
+  <!-- 3 · HORIZONTAL DESTINATION RAIL -->
+  <div class="gal-subhead">
+    <p class="section-eyebrow" data-en="Where the Water Leads" data-es="A Donde Lleva el Agua">Where the Water Leads</p>
+    <h3 class="gal-subtitle" data-en="Destinations" data-es="Destinos">Destinations</h3>
+    <span class="gal-rail-hint" data-en="Drag to explore →" data-es="Arrastre para explorar →">Drag to explore →</span>
+  </div>
+  <div class="gal-rail" id="galRail">
+    <figure class="rail-card lb-item" data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2000&q=85" data-cap-en="Isla Mujeres — Playa Norte" data-cap-es="Isla Mujeres — Playa Norte">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=760&q=80" alt="Isla Mujeres" loading="lazy" decoding="async"/>
+      <figcaption><span class="rc-num">01</span><span class="rc-name" data-en="Isla Mujeres" data-es="Isla Mujeres">Isla Mujeres</span></figcaption>
+    </figure>
+    <figure class="rail-card lb-item" data-full="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=2000&q=85" data-cap-en="Riviera Maya coastline" data-cap-es="Costa de la Riviera Maya">
+      <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=760&q=80" alt="Riviera Maya" loading="lazy" decoding="async"/>
+      <figcaption><span class="rc-num">02</span><span class="rc-name" data-en="Riviera Maya" data-es="Riviera Maya">Riviera Maya</span></figcaption>
+    </figure>
+    <figure class="rail-card lb-item" data-full="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=2000&q=85" data-cap-en="Sunset off Punta Nizuc" data-cap-es="Atardecer en Punta Nizuc">
+      <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=760&q=80" alt="Sunset over the Caribbean" loading="lazy" decoding="async"/>
+      <figcaption><span class="rc-num">03</span><span class="rc-name" data-en="Punta Nizuc" data-es="Punta Nizuc">Punta Nizuc</span></figcaption>
+    </figure>
+    <figure class="rail-card lb-item" data-full="https://images.unsplash.com/photo-1468413253725-0d5181091126?w=2000&q=85" data-cap-en="Reefs off Isla Contoy" data-cap-es="Arrecifes de Isla Contoy">
+      <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?w=760&q=80" alt="Isla Contoy reef" loading="lazy" decoding="async"/>
+      <figcaption><span class="rc-num">04</span><span class="rc-name" data-en="Isla Contoy" data-es="Isla Contoy">Isla Contoy</span></figcaption>
+    </figure>
+    <figure class="rail-card lb-item" data-full="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=2000&q=85" data-cap-en="Open Caribbean crossings" data-cap-es="Travesías por el Caribe abierto">
+      <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=760&q=80" alt="Open Caribbean water" loading="lazy" decoding="async"/>
+      <figcaption><span class="rc-num">05</span><span class="rc-name" data-en="Open Caribbean" data-es="Caribe Abierto">Open Caribbean</span></figcaption>
+    </figure>
+  </div>
+
+  <!-- 4 · MASONRY (portrait + landscape) -->
+  <div class="gal-subhead">
+    <p class="section-eyebrow" data-en="Aboard & Ashore" data-es="A Bordo y en Tierra">Aboard &amp; Ashore</p>
+    <h3 class="gal-subtitle" data-en="The Collection" data-es="La Colección">The Collection</h3>
+  </div>
+  <div class="gal-masonry" id="galMasonry">
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1578645510447-e20b4311e3ce?w=1800&q=85" data-cap-en="The owner's cabin" data-cap-es="La cabina principal">
+      <img src="https://images.unsplash.com/photo-1578645510447-e20b4311e3ce?w=800&q=80" alt="Luxury cabin interior" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1800&q=85" data-cap-en="Underway at speed" data-cap-es="Navegando a velocidad">
+      <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=800&q=80" alt="Motor yacht underway" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1800&q=85" data-cap-en="Sunset over open water" data-cap-es="Atardecer en mar abierto">
+      <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80" alt="Sunset over the Caribbean" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1800&q=85" data-cap-en="Deck at golden hour" data-cap-es="Cubierta en hora dorada">
+      <img src="https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=800&q=80" alt="Yacht deck at golden hour" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=1800&q=85" data-cap-en="The Riviera Maya coast" data-cap-es="La costa de Riviera Maya">
+      <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=800&q=80" alt="Riviera Maya coastline" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=1800&q=85" data-cap-en="Chilled and poured" data-cap-es="Frío y servido">
+      <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=800&q=80" alt="Champagne on deck" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1559632268-d5fc0ee6b8dd?w=1800&q=85" data-cap-en="Bow over open sea" data-cap-es="Proa sobre el mar">
+      <img src="https://images.unsplash.com/photo-1559632268-d5fc0ee6b8dd?w=800&q=80" alt="Bow over open sea" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1468413253725-0d5181091126?w=1800&q=85" data-cap-en="Clear water, close reef" data-cap-es="Agua clara, arrecife cercano">
+      <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?w=800&q=80" alt="Snorkeling in clear water" loading="lazy" decoding="async"/></figure>
+    <figure class="gal-item lb-item" data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=85" data-cap-en="Where sand meets turquoise" data-cap-es="Donde la arena toca el turquesa">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Caribbean beach" loading="lazy" decoding="async"/></figure>
+  </div>
+
+  <!-- 5 · CINEMATIC VIDEO GALLERY (hover previews) -->
+  <div class="gal-subhead">
+    <p class="section-eyebrow" data-en="In Motion" data-es="En Movimiento">In Motion</p>
+    <h3 class="gal-subtitle" data-en="Film" data-es="Película">Film</h3>
+    <span class="gal-rail-hint" data-en="Hover to preview · tap to play" data-es="Pase el cursor · toque para reproducir">Hover to preview · tap to play</span>
+  </div>
+  <div class="gal-videos">
+    <button class="vid-card" type="button" data-src="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4" data-poster="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1000&q=80">
+      <img class="vid-poster" src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1000&q=80" alt="Aerial Caribbean waters" loading="lazy" decoding="async"/>
+      <span class="vid-play" aria-hidden="true"></span>
+      <span class="vid-meta"><span class="vm-eyebrow" data-en="Aerial" data-es="Aéreo">Aerial</span><span class="vm-title" data-en="Turquoise from Above" data-es="Turquesa desde el Aire">Turquoise from Above</span></span>
+    </button>
+    <button class="vid-card" type="button" data-src="https://videos.pexels.com/video-files/6346159/6346159-uhd_2560_1440_30fps.mp4" data-poster="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1000&q=80">
+      <img class="vid-poster" src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1000&q=80" alt="Yacht cruising" loading="lazy" decoding="async"/>
+      <span class="vid-play" aria-hidden="true"></span>
+      <span class="vid-meta"><span class="vm-eyebrow" data-en="Underway" data-es="Navegando">Underway</span><span class="vm-title" data-en="Cruising the Coast" data-es="Navegando la Costa">Cruising the Coast</span></span>
+    </button>
+    <button class="vid-card" type="button" data-src="https://videos.pexels.com/video-files/12483868/12483868-uhd_2560_1440_30fps.mp4" data-poster="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1000&q=80">
+      <img class="vid-poster" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1000&q=80" alt="Golden hour at sea" loading="lazy" decoding="async"/>
+      <span class="vid-play" aria-hidden="true"></span>
+      <span class="vid-meta"><span class="vm-eyebrow" data-en="Golden Hour" data-es="Hora Dorada">Golden Hour</span><span class="vm-title" data-en="The Light at Dusk" data-es="La Luz al Atardecer">The Light at Dusk</span></span>
+    </button>
+  </div>
+</section>
+
+
+<section id="destinations">
+  <p class="section-eyebrow" data-en="Where We Sail" data-es="Donde Navegamos">Where We Sail</p>
+  <h2 class="section-title" data-en="Caribbean Waters, Curated Routes" data-es="Aguas del Caribe, Rutas Curadas">Caribbean Waters, Curated Routes</h2>
+  <div class="gold-rule"></div>
+
+  <div class="dest-accordion">
+
+    <!-- Isla Mujeres -->
+    <div class="dest-item" id="dest-1">
+      <button class="dest-trigger" onclick="toggleDest('dest-1')">
+        <div class="dest-trigger-left">
+          <span class="dest-trigger-num">01</span>
+          <div>
+            <div class="dest-trigger-name">Isla Mujeres</div>
+            <div class="dest-trigger-sub" data-en="20 min · Turquoise Shallows" data-es="20 min · Aguas Turquesas">20 min · Turquoise Shallows</div>
+          </div>
+        </div>
+        <div class="dest-trigger-icon">
+          <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
+        </div>
+      </button>
+      <div class="dest-body">
+        <div class="dest-inner">
+          <div class="dest-visual">
+            <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=900&q=80" alt="Isla Mujeres" loading="lazy" decoding="async"/>
+            <div class="dest-visual-overlay"></div>
+          </div>
+          <div class="dest-details">
+            <div class="dest-detail-tag" data-en="Signature Destination" data-es="Destino Insignia">Signature Destination</div>
+            <div class="dest-detail-title" data-en="Isla Mujeres" data-es="Isla Mujeres">Isla Mujeres</div>
+            <p class="dest-detail-desc" data-en="A jewel of the Caribbean just 20 minutes from Cancún. Experience crystal-clear shallows, pristine white-sand shores, and the laid-back soul of a true island paradise — all aboard your private yacht." data-es="Una joya del Caribe a solo 20 minutos de Cancún. Aguas cristalinas, playas de arena blanca y el alma relajada de un paraíso insular — todo a bordo de tu yate privado.">A jewel of the Caribbean just 20 minutes from Cancún. Experience crystal-clear shallows, pristine white-sand shores, and the laid-back soul of a true island paradise — all aboard your private yacht.</p>
+            <ul class="dest-highlights">
+              <li data-en="Snorkeling at MUSA Underwater Museum" data-es="Snorkel en el Museo Subacuático MUSA">Snorkeling at MUSA Underwater Museum</li>
+              <li data-en="Anchor at Playa Norte — rated world's best beach" data-es="Ancla en Playa Norte — votada la mejor playa del mundo">Anchor at Playa Norte — rated world's best beach</li>
+              <li data-en="Private swim with whale sharks (seasonal)" data-es="Nado privado con tiburones ballena (temporada)">Private swim with whale sharks (seasonal)</li>
+              <li data-en="Sunset cocktails offshore at golden hour" data-es="Cócteles al atardecer frente a la costa">Sunset cocktails offshore at golden hour</li>
+            </ul>
+            <a href="#quote" class="dest-cta" onclick="document.querySelector('#ftype').value=''" data-en="Charter This Route" data-es="Reservar Esta Ruta">Charter This Route</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Isla Contoy -->
+    <div class="dest-item" id="dest-2">
+      <button class="dest-trigger" onclick="toggleDest('dest-2')">
+        <div class="dest-trigger-left">
+          <span class="dest-trigger-num">02</span>
+          <div>
+            <div class="dest-trigger-name">Isla Contoy</div>
+            <div class="dest-trigger-sub" data-en="1.5 hrs · Protected Wildlife Reserve" data-es="1.5 hrs · Reserva Natural Protegida">1.5 hrs · Protected Wildlife Reserve</div>
+          </div>
+        </div>
+        <div class="dest-trigger-icon">
+          <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
+        </div>
+      </button>
+      <div class="dest-body">
+        <div class="dest-inner">
+          <div class="dest-visual">
+            <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=900&q=80" alt="Isla Contoy" loading="lazy" decoding="async"/>
+            <div class="dest-visual-overlay"></div>
+          </div>
+          <div class="dest-details">
+            <div class="dest-detail-tag" data-en="Exclusive Expedition" data-es="Expedición Exclusiva">Exclusive Expedition</div>
+            <div class="dest-detail-title" data-en="Isla Contoy" data-es="Isla Contoy">Isla Contoy</div>
+            <p class="dest-detail-desc" data-en="Mexico's most protected island — an untouched paradise accessible only by private charter. Home to over 150 bird species, nesting sea turtles, and waters so clear they seem imagined. Strictly limited daily visitors make this a truly rare privilege." data-es="La isla más protegida de México — un paraíso intacto accesible solo en charter privado. Hogar de más de 150 especies de aves, tortugas marinas y aguas tan claras que parecen imaginadas.">Mexico's most protected island — an untouched paradise accessible only by private charter. Home to over 150 bird species, nesting sea turtles, and waters so clear they seem imagined. Strictly limited daily visitors make this a truly rare privilege.</p>
+            <ul class="dest-highlights">
+              <li data-en="Rare birdwatching — frigatebirds, pelicans, herons" data-es="Avistamiento de aves — fragatas, pelícanos, garzas">Rare birdwatching — frigatebirds, pelicans, herons</li>
+              <li data-en="Sea turtle nesting grounds (June–October)" data-es="Zona de anidación de tortugas (junio–octubre)">Sea turtle nesting grounds (June–October)</li>
+              <li data-en="Pristine reef snorkeling in protected waters" data-es="Snorkel en arrecifes prístinos en aguas protegidas">Pristine reef snorkeling in protected waters</li>
+              <li data-en="Only 200 visitors permitted per day island-wide" data-es="Solo 200 visitantes permitidos por día en toda la isla">Only 200 visitors permitted per day island-wide</li>
+            </ul>
+            <a href="#quote" class="dest-cta" data-en="Charter This Route" data-es="Reservar Esta Ruta">Charter This Route</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Riviera Maya -->
+    <div class="dest-item" id="dest-3">
+      <button class="dest-trigger" onclick="toggleDest('dest-3')">
+        <div class="dest-trigger-left">
+          <span class="dest-trigger-num">03</span>
+          <div>
+            <div class="dest-trigger-name">Riviera Maya</div>
+            <div class="dest-trigger-sub" data-en="Multi-Day · Coral Reefs & Cenotes" data-es="Varios Días · Arrecifes y Cenotes">Multi-Day · Coral Reefs & Cenotes</div>
+          </div>
+        </div>
+        <div class="dest-trigger-icon">
+          <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
+        </div>
+      </button>
+      <div class="dest-body">
+        <div class="dest-inner">
+          <div class="dest-visual">
+            <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=900&q=80" alt="Riviera Maya" loading="lazy" decoding="async"/>
+            <div class="dest-visual-overlay"></div>
+          </div>
+          <div class="dest-details">
+            <div class="dest-detail-tag" data-en="Multi-Day Expedition" data-es="Expedición de Varios Días">Multi-Day Expedition</div>
+            <div class="dest-detail-title" data-en="Riviera Maya" data-es="Riviera Maya">Riviera Maya</div>
+            <p class="dest-detail-desc" data-en="The jewel stretch of Mexico's Caribbean coastline — from Cancún south through Playa del Carmen, Tulum, and beyond. World-class diving, ancient Mayan ruins perched above turquoise coves, and secluded beaches accessible only by sea." data-es="La joya de la costa caribeña de México — desde Cancún hasta Playa del Carmen, Tulum y más allá. Buceo de clase mundial, ruinas mayas antiguas y playas accesibles solo por mar.">The jewel stretch of Mexico's Caribbean coastline — from Cancún south through Playa del Carmen, Tulum, and beyond. World-class diving, ancient Mayan ruins perched above turquoise coves, and secluded beaches accessible only by sea.</p>
+            <ul class="dest-highlights">
+              <li data-en="Dive the Mesoamerican Barrier Reef System" data-es="Buceo en el Sistema Arrecifal Mesoamericano">Dive the Mesoamerican Barrier Reef System</li>
+              <li data-en="Anchor off Tulum's clifftop Mayan ruins" data-es="Ancla frente a las ruinas mayas de Tulum">Anchor off Tulum's clifftop Mayan ruins</li>
+              <li data-en="Access to secret cenotes and hidden lagoons" data-es="Acceso a cenotes secretos y lagunas escondidas">Access to secret cenotes and hidden lagoons</li>
+              <li data-en="Multi-day itineraries with private chef included" data-es="Itinerarios de varios días con chef privado incluido">Multi-day itineraries with private chef included</li>
+            </ul>
+            <a href="#quote" class="dest-cta" data-en="Plan This Expedition" data-es="Planificar Esta Expedición">Plan This Expedition</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ PRICING ══════════════ -->
+<section id="pricing-anchor">
+  <p class="section-eyebrow" data-en="Transparent Pricing" data-es="Precios Transparentes">Transparent Pricing</p>
+  <h2 class="section-title" data-en="Choose Your Experience" data-es="Elige Tu Experiencia">Choose Your Experience</h2>
+  <div class="gold-rule center"></div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-duration" data-en="Half Day · 4 Hours" data-es="Medio Día · 4 Horas">Half Day · 4 Hours</div>
+      <div class="pricing-price"><sup>$</sup>450</div>
+      <div class="pricing-from" data-en="starting from" data-es="desde">starting from</div>
+      <ul class="pricing-features">
+        <li data-en="Private vessel & crew" data-es="Embarcación y tripulación privada">Private vessel &amp; crew</li>
+        <li data-en="Open bar included" data-es="Bar abierto incluido">Open bar included</li>
+        <li data-en="Snorkel gear" data-es="Equipo de snorkel">Snorkel gear</li>
+        <li data-en="Island stop of your choice" data-es="Parada en isla a tu elección">Island stop of your choice</li>
+      </ul>
+      <a href="#quote" class="pricing-cta" data-en="Request This Charter" data-es="Solicitar Este Charter">Request This Charter</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge" data-en="Most Popular" data-es="Más Popular">Most Popular</div>
+      <div class="pricing-duration" data-en="Full Day · 8 Hours" data-es="Día Completo · 8 Horas">Full Day · 8 Hours</div>
+      <div class="pricing-price"><sup>$</sup>850</div>
+      <div class="pricing-from" data-en="starting from" data-es="desde">starting from</div>
+      <ul class="pricing-features">
+        <li data-en="Private vessel & crew" data-es="Embarcación y tripulación privada">Private vessel &amp; crew</li>
+        <li data-en="Premium open bar & ceviche" data-es="Bar premium y ceviche">Premium open bar &amp; ceviche</li>
+        <li data-en="Multi-destination itinerary" data-es="Itinerario multi-destino">Multi-destination itinerary</li>
+        <li data-en="Water sports & snorkel" data-es="Deportes acuáticos y snorkel">Water sports &amp; snorkel</li>
+        <li data-en="Bluetooth sound system" data-es="Sistema de sonido Bluetooth">Bluetooth sound system</li>
+      </ul>
+      <a href="#quote" class="pricing-cta" data-en="Request This Charter" data-es="Solicitar Este Charter">Request This Charter</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-duration" data-en="Sunset · 3 Hours" data-es="Atardecer · 3 Horas">Sunset · 3 Hours</div>
+      <div class="pricing-price"><sup>$</sup>320</div>
+      <div class="pricing-from" data-en="starting from" data-es="desde">starting from</div>
+      <ul class="pricing-features">
+        <li data-en="Private vessel & crew" data-es="Embarcación y tripulación privada">Private vessel &amp; crew</li>
+        <li data-en="Champagne & canapés" data-es="Champán y canapés">Champagne &amp; canapés</li>
+        <li data-en="Golden hour on open water" data-es="Hora dorada en mar abierto">Golden hour on open water</li>
+        <li data-en="Perfect for couples & proposals" data-es="Ideal para parejas y propuestas">Perfect for couples &amp; proposals</li>
+      </ul>
+      <a href="#quote" class="pricing-cta" data-en="Request This Charter" data-es="Solicitar Este Charter">Request This Charter</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-duration" data-en="Multi-Day Expedition" data-es="Expedición Varios Días">Multi-Day Expedition</div>
+      <div class="pricing-price" style="font-size:2rem;padding-top:8px" data-en="Custom" data-es="Cotización">Custom</div>
+      <div class="pricing-from" data-en="tailored quote" data-es="a medida">tailored quote</div>
+      <ul class="pricing-features">
+        <li data-en="Riviera Maya full itinerary" data-es="Itinerario completo Riviera Maya">Riviera Maya full itinerary</li>
+        <li data-en="Private chef on board" data-es="Chef privado a bordo">Private chef on board</li>
+        <li data-en="Overnight cabin accommodations" data-es="Cabinas con pernoctación">Overnight cabin accommodations</li>
+        <li data-en="Whale shark & cenote experiences" data-es="Tiburones ballena y cenotes">Whale shark &amp; cenote experiences</li>
+        <li data-en="Corporate & wedding packages" data-es="Paquetes corporativos y bodas">Corporate &amp; wedding packages</li>
+      </ul>
+      <a href="#quote" class="pricing-cta" data-en="Get a Custom Quote" data-es="Obtener Cotización">Get a Custom Quote</a>
+    </div>
+  </div>
+  <p class="pricing-note" data-en="All prices are per charter, not per person. Final pricing depends on vessel selection, group size, and itinerary. No card is charged until your charter is confirmed." data-es="Todos los precios son por charter, no por persona. El precio final depende de la embarcación, el grupo y el itinerario. No se realiza ningún cargo hasta confirmar su charter.">All prices are per charter, not per person. Final pricing depends on vessel selection, group size, and itinerary. No card is charged until your charter is confirmed.</p>
+</section>
+
+<!-- ══════════════ EXPERIENCES ══════════════ -->
+<section id="experiences">
+  <p class="section-eyebrow" data-en="Onboard" data-es="A Bordo">Onboard</p>
+  <h2 class="section-title" data-en="Crafted for the Extraordinary" data-es="Creado para lo Extraordinario">Crafted for the Extraordinary</h2>
+  <div class="gold-rule center"></div>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-num">I</div>
+      <h3 data-en="Private Crew" data-es="Tripulación Privada">Private Crew</h3>
+      <p data-en="Certified captain and crew dedicated exclusively to your party. No shared decks, no strangers." data-es="Capitán y tripulación certificados dedicados exclusivamente a tu grupo. Sin cubiertas compartidas, sin extraños.">Certified captain and crew dedicated exclusively to your party. No shared decks, no strangers.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">II</div>
+      <h3 data-en="Bespoke Itineraries" data-es="Itinerarios a Medida">Bespoke Itineraries</h3>
+      <p data-en="Every route is drawn for you. We navigate to snorkel sites, secluded beaches, and open water on your schedule." data-es="Cada ruta se traza para ti. Navegamos hacia sitios de snorkel, playas recónditas y mar abierto según tu horario.">Every route is drawn for you. We navigate to snorkel sites, secluded beaches, and open water on your schedule.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">III</div>
+      <h3 data-en="Water Sports" data-es="Deportes Acuáticos">Water Sports</h3>
+      <p data-en="Snorkeling, paddleboarding, kayaking, fishing, and diving equipment available on select vessels." data-es="Snorkel, paddleboard, kayak, pesca y equipo de buceo disponible en embarcaciones selectas.">Snorkeling, paddleboarding, kayaking, fishing, and diving equipment available on select vessels.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">IV</div>
+      <h3 data-en="Sunset Voyages" data-es="Travesías al Atardecer">Sunset Voyages</h3>
+      <p data-en="The Caribbean sunset belongs to you. Champagne, open sea, golden hour — an evening you will not forget." data-es="El atardecer del Caribe te pertenece. Champagne, mar abierto, hora dorada — una noche que no olvidarás.">The Caribbean sunset belongs to you. Champagne, open sea, golden hour — an evening you will not forget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CATERING ══════════════ -->
+<section id="catering">
+  <div class="catering-layout">
+    <div>
+      <img class="catering-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Gourmet Catering" loading="lazy" decoding="async"/>
+    </div>
+    <div class="catering-right">
+      <p class="section-eyebrow" data-en="Onboard Dining" data-es="Gastronomía a Bordo">Onboard Dining</p>
+      <h2 class="section-title" data-en="A Private Table at Sea" data-es="Una Mesa Privada en el Mar">A Private Table at Sea</h2>
+      <div class="gold-rule"></div>
+      <div class="menu-section">
+        <div class="menu-title" data-en="Signature Menu" data-es="Menú Insignia">Signature Menu</div>
+        <ul class="menu-items">
+          <li data-en="Premium Open Bar — Spirits, wines, craft cocktails & champagne" data-es="Bar Abierto Premium — Licores, vinos, cócteles artesanales y champán">Premium Open Bar — Spirits, wines, craft cocktails & champagne</li>
+          <li data-en="Fresh Ceviche — Locally sourced, prepared tableside" data-es="Ceviche Fresco — De origen local, preparado en mesa">Fresh Ceviche — Locally sourced, prepared tableside</li>
+          <li data-en="Freshly Prepared Seafood — Grilled, steamed or cured to order" data-es="Mariscos Frescos — A la parrilla, al vapor o curados a pedido">Freshly Prepared Seafood — Grilled, steamed or cured to order</li>
+          <li data-en="Gourmet Snacks — Artisanal boards, imported cheeses, charcuterie" data-es="Snacks Gourmet — Tablas artesanales, quesos importados, charcutería">Gourmet Snacks — Artisanal boards, imported cheeses, charcuterie</li>
+          <li data-en="Premium Cuisine Options — Multi-course dining upon request" data-es="Opciones de Cocina Premium — Menús de varios platos bajo pedido">Premium Cuisine Options — Multi-course dining upon request</li>
+          <li data-en="Private Chef — Available for full-day & multi-day charters" data-es="Chef Privado — Disponible para charters de día completo y varios días">Private Chef — Available for full-day & multi-day charters</li>
+        </ul>
+      </div>
+      <div class="menu-section">
+        <div class="menu-title" data-en="Dietary Accommodations" data-es="Adaptaciones Dietéticas">Dietary Accommodations</div>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:14px" data-en="All menus are adapted to your requirements. Simply inform us when booking." data-es="Todos los menús se adaptan a sus necesidades. Infórmenos al reservar.">All menus are adapted to your requirements. Simply inform us when booking.</p>
+        <div class="dietary-grid">
+          <span class="dietary-tag" data-en="Vegetarian" data-es="Vegetariano">Vegetarian</span>
+          <span class="dietary-tag" data-en="Vegan" data-es="Vegano">Vegan</span>
+          <span class="dietary-tag" data-en="Gluten-Free" data-es="Sin Gluten">Gluten-Free</span>
+          <span class="dietary-tag" data-en="Dairy-Free" data-es="Sin Lácteos">Dairy-Free</span>
+          <span class="dietary-tag" data-en="Seafood-Free" data-es="Sin Mariscos">Seafood-Free</span>
+          <span class="dietary-tag" data-en="Allergy-Sensitive" data-es="Sensible a Alergias">Allergy-Sensitive</span>
+          <span class="dietary-tag" style="grid-column:span 2" data-en="Custom Dietary Requirements Upon Request" data-es="Requisitos Dietéticos Personalizados">Custom Dietary Requirements Upon Request</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ QUOTE ══════════════ -->
+<!-- ══════════════ LIVE SEA CONDITIONS ══════════════ -->
+<section id="weather" class="lux-section">
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Live from Cancún" data-es="En Vivo desde Cancún">Live from Cancún</p>
+    <h2 class="section-title" data-en="Sea Conditions" data-es="Condiciones del Mar">Sea Conditions</h2>
+    <div class="gold-rule center"></div>
+  </div>
+  <div class="wx-card glass" data-glass>
+    <div class="wx-top">
+      <div class="wx-loc">Cancún · 21.16°N 86.85°W</div>
+      <div class="wx-updated" id="wxUpdated" data-en="Updating…" data-es="Actualizando…">Updating…</div>
+    </div>
+    <div class="wx-grid">
+      <div class="wx-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M9.6 4.6A2 2 0 1 1 11 8H2m10.6 11.4A2 2 0 1 0 14 16H2m15.7-8.3A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        <div class="wx-val" id="wxWind">—</div>
+        <div class="wx-lbl" data-en="Wind Speed" data-es="Viento">Wind Speed</div>
+      </div>
+      <div class="wx-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M2 12c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4-2 5 0M2 18c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4-2 5 0"/></svg>
+        <div class="wx-val" id="wxWave">—</div>
+        <div class="wx-lbl" data-en="Wave Height" data-es="Oleaje">Wave Height</div>
+      </div>
+      <div class="wx-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0V4z"/></svg>
+        <div class="wx-val" id="wxWater">—</div>
+        <div class="wx-lbl" data-en="Water Temp" data-es="Temp. del Agua">Water Temp</div>
+      </div>
+      <div class="wx-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <div class="wx-val" id="wxUV">—</div>
+        <div class="wx-lbl" data-en="UV Index" data-es="Índice UV">UV Index</div>
+      </div>
+      <div class="wx-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M17 18a5 5 0 0 0-10 0M12 9V2m0 0 3 3m-3-3L9 5M2 18h2m16 0h2M3 22h18"/></svg>
+        <div class="wx-val" id="wxSun">—</div>
+        <div class="wx-lbl" data-en="Sunrise / Sunset" data-es="Amanecer / Atardecer">Sunrise / Sunset</div>
+      </div>
+    </div>
+    <div class="wx-flag" id="wxFlag"></div>
+  </div>
+</section>
+
+<!-- ══════════════ AVAILABILITY CALENDAR ══════════════ -->
+<section id="availability" class="lux-section alt">
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Plan Your Voyage" data-es="Planee su Travesía">Plan Your Voyage</p>
+    <h2 class="section-title" data-en="Live Availability" data-es="Disponibilidad en Vivo">Live Availability</h2>
+    <div class="gold-rule center"></div>
+    <p style="max-width:460px;margin:14px auto 0;color:rgba(255,255,255,.5);font-size:.85rem" data-en="Select an open date and our AI planner will design your voyage — then everything flows into your charter request." data-es="Seleccione una fecha disponible y nuestro planificador IA diseñará su travesía — luego todo pasa a su solicitud de charter.">Select an open date and our AI planner will design your voyage — then everything flows into your charter request.</p>
+  </div>
+  <div class="cal-wrap glass" data-glass>
+    <div class="cal-controls">
+      <select class="cal-vessel" id="calVessel" aria-label="Vessel">
+        <option>Estrella del Mar</option><option>Mar de Dios</option><option>Cielo Azul</option><option>Divina Gracia</option>
+      </select>
+      <div class="cal-title" id="calTitle">—</div>
+      <div class="cal-nav">
+        <button class="cal-btn" id="calPrev" aria-label="Previous month">‹</button>
+        <button class="cal-btn" id="calNext" aria-label="Next month">›</button>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend">
+      <span><i class="cal-dot" style="background:var(--gold)"></i><span data-en="Available" data-es="Disponible">Available</span></span>
+      <span><i class="cal-dot" style="background:rgba(255,255,255,.2)"></i><span data-en="Reserved" data-es="Reservado">Reserved</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AI TRIP PLANNER ══════════════ -->
+<section id="planner" class="lux-section">
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Digital Concierge" data-es="Concierge Digital">Digital Concierge</p>
+    <h2 class="section-title" data-en="AI Trip Planner" data-es="Planificador de Viaje IA">AI Trip Planner</h2>
+    <div class="gold-rule center"></div>
+    <p style="max-width:460px;margin:14px auto 0;color:rgba(255,255,255,.5);font-size:.85rem" data-en="Four questions. One tailored voyage — yacht, route, activities, and estimate." data-es="Cuatro preguntas. Una travesía a su medida — yate, ruta, actividades y estimado.">Four questions. One tailored voyage — yacht, route, activities, and estimate.</p>
+  </div>
+  <div class="tp-card glass" data-glass>
+    <div class="tp-progress" id="tpProgress"><i></i><i></i><i></i><i></i></div>
+    <div id="tpFlow">
+      <div class="tp-q" id="tpQ">—</div>
+      <div class="tp-opts" id="tpOpts"></div>
+    </div>
+    <div class="tp-result" id="tpResult">
+      <div class="tp-q" data-en="Your recommended voyage" data-es="Su travesía recomendada">Your recommended voyage</div>
+      <div class="tp-rec">
+        <div class="tp-row"><b data-en="Yacht" data-es="Yate">Yacht</b><span id="tpYacht">—</span></div>
+        <div class="tp-row"><b data-en="Route" data-es="Ruta">Route</b><span id="tpRoute">—</span></div>
+        <div class="tp-row"><b data-en="Activities" data-es="Actividades">Activities</b><span id="tpActs">—</span></div>
+        <div class="tp-row"><b data-en="Estimated Cost" data-es="Costo Estimado">Estimated Cost</b><span id="tpCost">—</span></div>
+      </div>
+      <p style="font-size:.74rem;color:rgba(232,212,168,.8);letter-spacing:.04em;margin:4px 0 14px" data-en="✓ Your details have been added to the charter request below." data-es="✓ Sus datos se han agregado a la solicitud de charter.">✓ Your details have been added to the charter request below.</p>
+      <button class="tp-cta" id="tpBook" data-en="Request This Voyage" data-es="Solicitar Esta Travesía">Request This Voyage</button>
+      <button class="tp-restart" id="tpRestart" data-en="Start Over" data-es="Comenzar de Nuevo">Start Over</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BOOKING TIMELINE ══════════════ -->
+<section id="how-it-works" class="lux-section alt">
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Effortless" data-es="Sin Esfuerzo">Effortless</p>
+    <h2 class="section-title" data-en="How Booking Works" data-es="Cómo Funciona la Reserva">How Booking Works</h2>
+    <div class="gold-rule center"></div>
+  </div>
+  <div class="tl-wrap" id="tlWrap">
+    <div class="tl-line"><div class="tl-fill" id="tlFill"></div></div>
+    <div class="tl-step"><div class="tl-dot">I</div><h4 data-en="Choose Your Yacht" data-es="Elija su Yate">Choose Your Yacht</h4><p data-en="Compare the fleet, take a virtual tour, and pick the vessel that suits your party." data-es="Compare la flota, haga un recorrido virtual y elija la embarcación ideal para su grupo.">Compare the fleet, take a virtual tour, and pick the vessel that suits your party.</p></div>
+    <div class="tl-step"><div class="tl-dot">II</div><h4 data-en="Select a Date" data-es="Seleccione una Fecha">Select a Date</h4><p data-en="Check live availability and reserve the day that works for you." data-es="Consulte la disponibilidad en vivo y reserve el día que le convenga.">Check live availability and reserve the day that works for you.</p></div>
+    <div class="tl-step"><div class="tl-dot">III</div><h4 data-en="Customize the Trip" data-es="Personalice el Viaje">Customize the Trip</h4><p data-en="Catering, route, water toys, celebrations — your concierge tailors every detail." data-es="Catering, ruta, juguetes acuáticos, celebraciones — su concierge afina cada detalle.">Catering, route, water toys, celebrations — your concierge tailors every detail.</p></div>
+    <div class="tl-step"><div class="tl-dot">IV</div><h4 data-en="Pay the Deposit" data-es="Pague el Depósito">Pay the Deposit</h4><p data-en="Secure your charter with a deposit through our encrypted payment portal." data-es="Asegure su charter con un depósito a través de nuestro portal de pago cifrado.">Secure your charter with a deposit through our encrypted payment portal.</p></div>
+    <div class="tl-step"><div class="tl-dot">V</div><h4 data-en="Receive Confirmation" data-es="Reciba la Confirmación">Receive Confirmation</h4><p data-en="Your itinerary, meeting point, and captain's contact arrive instantly — then your digital concierge takes over." data-es="Su itinerario, punto de encuentro y contacto del capitán llegan al instante — luego su concierge digital se encarga.">Your itinerary, meeting point, and captain's contact arrive instantly — then your digital concierge takes over.</p></div>
+  </div>
+</section>
+
+
+<section id="quote">
+  <div class="quote-layout">
+    <div class="quote-left">
+      <p class="section-eyebrow" data-en="Plan Your Voyage" data-es="Planifica Tu Travesía">Plan Your Voyage</p>
+      <h2 class="section-title" data-en="Request a Charter" data-es="Solicitar un Charter">Request a Charter</h2>
+      <div class="gold-rule"></div>
+      <p data-en="Every charter begins with a conversation. Share your vision and our team will design the perfect voyage for you." data-es="Todo charter comienza con una conversación. Comparte tu visión y nuestro equipo diseñará la travesía perfecta para ti.">Every charter begins with a conversation. Share your vision and our team will design the perfect voyage for you.</p>
+      <br/>
+      <p data-en="Begin Your Voyage — Speak with our charter team to plan your private yacht experience." data-es="Comienza Tu Travesía — Habla con nuestro equipo para planificar tu experiencia privada en yate."><em style="color:var(--gold);font-family:var(--font-display);font-size:1.05rem">Begin Your Voyage</em> — Speak with our charter team to plan your private yacht experience.</p>
+    </div>
+    <div>
+      <!-- Formspree error banner -->
+      <div data-fs-error class="form-msg error" style="display:none;margin-bottom:20px;padding:16px 20px;font-size:.85rem"></div>
+
+      <form class="quote-form" id="charterForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-en="First Name" data-es="Nombre">First Name</label>
+            <input type="text" id="fname" name="first_name" placeholder="James" data-fs-field required/>
+            <span data-fs-error="first_name" style="font-size:.72rem;color:#F09595"></span>
+          </div>
+          <div class="form-group">
+            <label data-en="Last Name" data-es="Apellido">Last Name</label>
+            <input type="text" id="lname" name="last_name" placeholder="Anderson" data-fs-field/>
+            <span data-fs-error="last_name" style="font-size:.72rem;color:#F09595"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="femail" name="email" placeholder="james@example.com" data-fs-field required/>
+          <span data-fs-error="email" style="font-size:.72rem;color:#F09595"></span>
+        </div>
+        <div class="form-group">
+          <label data-en="Phone / WhatsApp" data-es="Teléfono / WhatsApp">Phone / WhatsApp</label>
+          <input type="tel" id="fphone" name="phone" placeholder="+1 (000) 000-0000" data-fs-field/>
+          <span data-fs-error="phone" style="font-size:.72rem;color:#F09595"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-en="Charter Date" data-es="Fecha del Charter">Charter Date</label>
+            <input type="date" id="fdate" name="charter_date" data-fs-field/>
+          </div>
+          <div class="form-group">
+            <label data-en="Number of Guests" data-es="Número de Invitados">Number of Guests</label>
+            <input type="number" id="fguests" name="guests" min="1" max="18" placeholder="6" data-fs-field/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-en="Preferred Vessel" data-es="Embarcación Preferida">Preferred Vessel</label>
+          <select id="fvessel" name="vessel" data-fs-field>
+            <option value="" data-en="Select a vessel..." data-es="Seleccionar embarcación...">Select a vessel...</option>
+            <option>Estrella del Mar – 52ft Motor Yacht (up to 12)</option>
+            <option>Mar de Dios – 45ft Catamaran (up to 14)</option>
+            <option>Cielo Azul – 38ft Sport Fishing (up to 8)</option>
+            <option>Divina Gracia – 68ft Expedition Yacht (up to 18)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-en="Charter Type" data-es="Tipo de Charter">Charter Type</label>
+          <select id="ftype" name="charter_type" data-fs-field>
+            <option value="" data-en="Select type..." data-es="Seleccionar tipo...">Select type...</option>
+            <option data-en="Half Day (4 hrs)" data-es="Medio Día (4 hrs)">Half Day (4 hrs)</option>
+            <option data-en="Full Day (8 hrs)" data-es="Día Completo (8 hrs)">Full Day (8 hrs)</option>
+            <option data-en="Sunset Cruise (3 hrs)" data-es="Crucero al Atardecer (3 hrs)">Sunset Cruise (3 hrs)</option>
+            <option data-en="Multi-Day Expedition" data-es="Expedición de Varios Días">Multi-Day Expedition</option>
+            <option data-en="Private Event / Wedding" data-es="Evento Privado / Boda">Private Event / Wedding</option>
+            <option data-en="Corporate Charter" data-es="Charter Corporativo">Corporate Charter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-en="Special Requests" data-es="Solicitudes Especiales">Special Requests</label>
+          <textarea id="fnotes" name="special_requests" placeholder="Dietary requirements, special occasions, destinations..." data-fs-field></textarea>
+          <span data-fs-error="special_requests" style="font-size:.72rem;color:#F09595"></span>
+        </div>
+        <!-- This form gathers charter details only. No payment is ever taken here — deposits are
+             handled separately, after confirmation, through the secure payment portal. -->
+        <div class="request-assurance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          <p data-en="This is a request, not a payment. Share your details and our charter team confirms availability within 24 hours. Only once your voyage is confirmed do we send a secure link to settle the deposit — no card details are collected on this form." data-es="Esto es una solicitud, no un pago. Comparta sus datos y nuestro equipo confirmará la disponibilidad en 24 horas. Solo cuando su travesía esté confirmada le enviaremos un enlace seguro para pagar el depósito — no se recopilan datos de tarjeta en este formulario.">This is a request, not a payment. Share your details and our charter team confirms availability within 24 hours. Only once your voyage is confirmed do we send a secure link to settle the deposit — no card details are collected on this form.</p>
+        </div>
+        <button type="submit" class="btn-submit" id="submitQuote" data-fs-submit-btn data-en="Request Availability & Quote" data-es="Solicitar Disponibilidad y Cotización">Request Availability &amp; Quote</button>
+        <div class="request-portal-row">
+          <span data-en="Already confirmed with us?" data-es="¿Ya tiene una reserva confirmada?">Already confirmed with us?</span>
+          <a href="payment.html" class="request-portal-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <span data-en="Pay a Deposit" data-es="Pagar un Depósito">Pay a Deposit</span>
+          </a>
+        </div>
+
+        <!-- Success banner — shown after Formspree confirms submission -->
+        <div id="success-banner" style="display:none;margin-top:20px;padding:16px 20px;background:rgba(29,121,113,.15);border:1px solid rgba(29,158,117,.35);color:#5DCAA5;font-size:.85rem;letter-spacing:.03em;line-height:1.7">
+          &#10003; Charter request received. Our team will contact you within 24 hours. Thank you for your interest in Manus Dei Yacht Chartering.
+        </div>
+
+      </form>
+      <div id="conciergeCard" class="glass" data-glass>
+        <h4 data-en="Your Digital Concierge Is Active" data-es="Su Concierge Digital Está Activo">Your Digital Concierge Is Active</h4>
+        <ul>
+          <li data-en="Itinerary & captain's contact arrive by email within minutes" data-es="El itinerario y el contacto del capitán llegan por correo en minutos">Itinerary &amp; captain's contact arrive by email within minutes</li>
+          <li data-en="Meeting point: Marina Chac Chi, Zona Hotelera — arrive 20 min early" data-es="Punto de encuentro: Marina Chac Chi, Zona Hotelera — llegue 20 min antes">Meeting point: Marina Chac Chi, Zona Hotelera — arrive 20 min early</li>
+          <li data-en="Bring swimwear, sunscreen & ID; everything else is aboard" data-es="Traiga traje de baño, protector solar e identificación; todo lo demás está a bordo">Bring swimwear, sunscreen &amp; ID; everything else is aboard</li>
+          <li data-en="Questions anytime — the concierge chat now follows your booking" data-es="Preguntas en cualquier momento — el chat de conserjería ahora acompaña su reserva">Questions anytime — the concierge chat now follows your booking</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section id="testimonials">
+  <p class="section-eyebrow" data-en="Guest Stories" data-es="Testimonios">Guest Stories</p>
+  <h2 class="section-title" data-en="What Our Guests Say" data-es="Lo Que Dicen Nuestros Invitados">What Our Guests Say</h2>
+  <div class="gold-rule center"></div>
+  <div class="testi-track">
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-quote">"We celebrated our anniversary on the Estrella del Mar and it was simply magical. The crew anticipated our every need. Isla Mujeres at sunset from the water is something we will never forget."</p>
+      <div class="testi-author">— Sarah &amp; Michael T.</div>
+      <div class="testi-origin">New York, USA</div>
+      <span class="testi-quote-mark">"</span>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-quote">"Our corporate retreat on the Divina Gracia was exceptional. 18 guests, flawless catering, and a crew that made everyone feel like royalty. Already planning our next trip."</p>
+      <div class="testi-author">— Carlos R., CEO</div>
+      <div class="testi-origin">México City, MX</div>
+      <span class="testi-quote-mark">"</span>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-quote">"We hired Manus Dei for our wedding ceremony at sea. The captain was incredibly gracious, the ceviche was the best I've ever had, and the whole experience was beyond what we imagined."</p>
+      <div class="testi-author">— Emma &amp; Rodrigo V.</div>
+      <div class="testi-origin">Toronto, Canada</div>
+      <span class="testi-quote-mark">"</span>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-quote">"Booked the catamaran for 12 friends. The open bar, the paddleboards, the whale shark snorkel — it was the highlight of our entire Cancún trip. Absolute perfection."</p>
+      <div class="testi-author">— Jake M.</div>
+      <div class="testi-origin">Chicago, USA</div>
+      <span class="testi-quote-mark">"</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT / SOCIAL ══════════════ -->
+<!-- ══════════════ FAQ ══════════════ -->
+<section id="faq" class="lux-section">
+  <div class="lux-head">
+    <p class="section-eyebrow" data-en="Good to Know" data-es="Bueno Saber">Good to Know</p>
+    <h2 class="section-title" data-en="Frequently Asked" data-es="Preguntas Frecuentes">Frequently Asked</h2>
+    <div class="gold-rule center"></div>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <button class="faq-q"><span data-en="What should I bring?" data-es="¿Qué debo llevar?">What should I bring?</span><span class="faq-icon"></span></button>
+      <div class="faq-a"><p data-en="Swimwear, a towel, sunscreen (reef-safe preferred), sunglasses, and a light cover-up. Everything else — crew, ice, water, snorkel gear — is aboard and waiting." data-es="Traje de baño, toalla, protector solar (preferiblemente biodegradable), lentes de sol y algo ligero para cubrirse. Todo lo demás — tripulación, hielo, agua, equipo de snorkel — le espera a bordo.">Swimwear, a towel, sunscreen (reef-safe preferred), sunglasses, and a light cover-up. Everything else — crew, ice, water, snorkel gear — is aboard and waiting.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span data-en="Is food included?" data-es="¿La comida está incluida?">Is food included?</span><span class="faq-icon"></span></button>
+      <div class="faq-a"><p data-en="Light refreshments are always included. Full gourmet catering — from fresh ceviche to a private-chef tasting menu — can be arranged for any charter through our catering menu." data-es="Los refrigerios ligeros siempre están incluidos. El catering gourmet completo — desde ceviche fresco hasta un menú degustación con chef privado — puede organizarse para cualquier charter a través de nuestro menú de catering.">Light refreshments are always included. Full gourmet catering — from fresh ceviche to a private-chef tasting menu — can be arranged for any charter through our catering menu.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span data-en="Can we snorkel?" data-es="¿Podemos hacer snorkel?">Can we snorkel?</span><span class="faq-icon"></span></button>
+      <div class="faq-a"><p data-en="Absolutely. Quality masks, snorkels, and fins are provided, and your captain knows the clearest reefs of the Mesoamerican Barrier — including quiet spots the crowds never find." data-es="Por supuesto. Se proporcionan máscaras, snorkels y aletas de calidad, y su capitán conoce los arrecifes más claros de la Barrera Mesoamericana — incluidos rincones tranquilos que las multitudes nunca encuentran.">Absolutely. Quality masks, snorkels, and fins are provided, and your captain knows the clearest reefs of the Mesoamerican Barrier — including quiet spots the crowds never find.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span data-en="Is alcohol included?" data-es="¿El alcohol está incluido?">Is alcohol included?</span><span class="faq-icon"></span></button>
+      <div class="faq-a"><p data-en="A welcome selection is stocked on most charters, and full open-bar packages with premium spirits can be added. You are also welcome to bring your own favorites aboard." data-es="Una selección de bienvenida está disponible en la mayoría de los charters, y se pueden agregar paquetes de barra libre con destilados premium. También puede traer sus bebidas favoritas a bordo.">A welcome selection is stocked on most charters, and full open-bar packages with premium spirits can be added. You are also welcome to bring your own favorites aboard.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span data-en="What if it rains?" data-es="¿Qué pasa si llueve?">What if it rains?</span><span class="faq-icon"></span></button>
+      <div class="faq-a"><p data-en="Caribbean showers usually pass in minutes and charters proceed as planned. If the harbormaster closes the port for safety, you reschedule at no cost or receive a full refund — your choice." data-es="Las lluvias del Caribe suelen pasar en minutos y los charters continúan según lo planeado. Si la capitanía cierra el puerto por seguridad, usted reprograma sin costo o recibe un reembolso completo — usted decide.">Caribbean showers usually pass in minutes and charters proceed as planned. If the harbormaster closes the port for safety, you reschedule at no cost or receive a full refund — your choice.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <p class="section-eyebrow" data-en="Get in Touch" data-es="Contáctanos">Get in Touch</p>
+  <h2 class="section-title" data-en="We Are Ready to Sail" data-es="Estamos Listos para Navegar">We Are Ready to Sail</h2>
+  <div class="gold-rule center"></div>
+  <div class="contact-info">
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <span class="contact-val"><a href="mailto:manusdeiyachtcharters@gmail.com">manusdeiyachtcharters@gmail.com</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label" data-en="Location" data-es="Ubicación">Location</span>
+      <span class="contact-val">Cancún, México</span>
+    </div>
+  </div>
+  <div class="social-row">
+    <a href="https://www.facebook.com/profile.php?id=61590831866731" target="_blank" rel="noopener" class="social-link">
+      <svg class="social-icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="https://www.tiktok.com/@manus.dei.yachtcharters" target="_blank" rel="noopener" class="social-link">
+      <svg class="social-icon" viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+      TikTok
+    </a>
+    <a href="https://www.instagram.com/manus.dei.yachtcharters" target="_blank" rel="noopener" class="social-link">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram
+    </a>
+    <a href="mailto:manusdeiyachtcharters@gmail.com" class="social-link">
+      <svg class="social-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════ MEDICAL TOURISM ══════════════ -->
+<section id="medical-tourism" style="background:var(--gray-dark);text-align:center">
+  <p class="section-eyebrow">Coming Soon</p>
+  <h2 class="section-title" data-en="Medical Tourism" data-es="Turismo Médico">Medical Tourism</h2>
+  <div class="gold-rule center"></div>
+  <p style="max-width:520px;margin:0 auto;color:rgba(255,255,255,.5);font-size:.85rem">This section is under construction. Contact us to learn more about our medical tourism packages.</p>
+</section>
+
+<!-- ══════════════ VIP TRANSFERS ══════════════ -->
+<section id="vip-transfers" style="background:var(--black);text-align:center">
+  <p class="section-eyebrow">Coming Soon</p>
+  <h2 class="section-title" data-en="VIP Transfers" data-es="Traslados VIP">VIP Transfers</h2>
+  <div class="gold-rule center"></div>
+  <p style="max-width:520px;margin:0 auto;color:rgba(255,255,255,.5);font-size:.85rem">Private sea transfers to and from hotels, resorts, and airports. Contact us to arrange your VIP transfer.</p>
+</section>
+
+<!-- ══════════════ WAVERUNNERS ══════════════ -->
+<section id="waverunners" style="background:var(--gray-dark);text-align:center">
+  <p class="section-eyebrow">Coming Soon</p>
+  <h2 class="section-title" data-en="Waverunners" data-es="Motos de Agua">Waverunners</h2>
+  <div class="gold-rule center"></div>
+  <p style="max-width:520px;margin:0 auto;color:rgba(255,255,255,.5);font-size:.85rem">Thrilling waverunner rentals and guided tours across the Caribbean waters of Cancún.</p>
+</section>
+
+<!-- ══════════════ WEDDINGS ══════════════ -->
+<section id="weddings" style="background:var(--black);text-align:center">
+  <p class="section-eyebrow">Coming Soon</p>
+  <h2 class="section-title" data-en="Weddings" data-es="Bodas">Weddings</h2>
+  <div class="gold-rule center"></div>
+  <p style="max-width:520px;margin:0 auto;color:rgba(255,255,255,.5);font-size:.85rem">Say your vows at sea. We create unforgettable private wedding ceremonies aboard our luxury fleet.</p>
+</section>
+
+<!-- ══════════════ EVENTS & FUNCTIONS ══════════════ -->
+<section id="events" style="background:var(--gray-dark);text-align:center">
+  <p class="section-eyebrow">Coming Soon</p>
+  <h2 class="section-title" data-en="Events &amp; Functions" data-es="Eventos y Funciones">Events &amp; Functions</h2>
+  <div class="gold-rule center"></div>
+  <p style="max-width:520px;margin:0 auto;color:rgba(255,255,255,.5);font-size:.85rem">Corporate events, private parties, and exclusive functions at sea. Contact us to start planning your event.</p>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="footer-logo">MANUS DEI</div>
+        <p class="footer-tagline" data-en="Private yacht charters &amp; sea expeditions across Cancún and Isla Mujeres." data-es="Charters de yate privados y expediciones marítimas en Cancún e Isla Mujeres.">Private yacht charters &amp; sea expeditions across Cancún and Isla Mujeres.</p>
+        <div class="social-row footer-social">
+          <a href="https://www.facebook.com/profile.php?id=61590831866731" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+            <svg class="social-icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@manus.dei.yachtcharters" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
+            <svg class="social-icon" viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+          </a>
+          <a href="https://www.instagram.com/manus.dei.yachtcharters" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="footer-heading" data-en="Explore" data-es="Explorar">Explore</span>
+        <a href="#fleet" data-en="Fleet" data-es="Flota">Fleet</a>
+        <a href="#destinations" data-en="Destinations" data-es="Destinos">Destinations</a>
+        <a href="#experiences" data-en="Experiences" data-es="Experiencias">Experiences</a>
+        <a href="#catering" data-en="Catering" data-es="Gastronomía">Catering</a>
+        <a href="#quote" data-en="Book a Charter" data-es="Reservar un Charter">Book a Charter</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-heading" data-en="Services" data-es="Servicios">Services</span>
+        <a href="#weddings" data-en="Weddings" data-es="Bodas">Weddings</a>
+        <a href="#events" data-en="Events &amp; Functions" data-es="Eventos y Funciones">Events &amp; Functions</a>
+        <a href="#vip-transfers" data-en="VIP Transfers" data-es="Traslados VIP">VIP Transfers</a>
+        <a href="#waverunners" data-en="Waverunners" data-es="Motos de Agua">Waverunners</a>
+        <a href="#medical-tourism" data-en="Medical Tourism" data-es="Turismo Médico">Medical Tourism</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-heading" data-en="Contact" data-es="Contacto">Contact</span>
+        <a href="mailto:manusdeiyachtcharters@gmail.com">manusdeiyachtcharters@gmail.com</a>
+        <span class="footer-static" data-en="Cancún &amp; Isla Mujeres, México" data-es="Cancún e Isla Mujeres, México">Cancún &amp; Isla Mujeres, México</span>
+        <a href="#contact" data-en="Get in Touch →" data-es="Contáctanos →">Get in Touch →</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <!-- Best Boat Charter Readers' Choice Award -->
+      <div class="footer-award">
+        <svg class="award-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="15" r="9.5" stroke="#C9A96E" stroke-width="1.2" fill="none"/>
+          <circle cx="18" cy="15" r="6.5" stroke="#C9A96E" stroke-width="0.7" fill="rgba(201,169,110,.07)"/>
+          <path d="M18 9.5 l1.2 3.7h3.9l-3.15 2.3 1.2 3.7L18 17l-3.15 2.2 1.2-3.7L12.9 13.2h3.9Z" fill="#C9A96E"/>
+          <path d="M10.5 22 Q8 24 9 27 L13 24.5 Z" fill="#9A7A45"/>
+          <path d="M25.5 22 Q28 24 27 27 L23 24.5 Z" fill="#9A7A45"/>
+          <rect x="11" y="23.5" width="14" height="2.5" rx="0.5" fill="#C9A96E" opacity=".7"/>
+        </svg>
+        <div class="award-text">
+          <span class="award-label" data-en="Readers' Choice Award" data-es="Premio Elección de Lectores">Readers' Choice Award</span>
+          <span class="award-name" data-en="Best Boat Charter" data-es="Mejor Charter de Yates">Best Boat Charter</span>
+          <span class="award-sub">Cancun Yachting Company®</span>
+        </div>
+      </div>
+      <div class="footer-note" data-en="© 2026 Cancun Yachting Company®. All rights reserved." data-es="© 2026 Cancun Yachting Company®. Todos los derechos reservados.">© 2026 Cancun Yachting Company®. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ CHATBOT ══════════════ -->
+<div id="chat-widget">
+  <div id="chat-panel">
+    <div class="chat-header">
+      <span data-en="Manus Dei Concierge" data-es="Conserjería Manus Dei">Manus Dei Concierge</span>
+      <button class="chat-close" onclick="toggleChat()" aria-label="Close">×</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="chat-msg bot" id="welcomeMsg">Welcome aboard. I'm your Manus Dei charter concierge. How can I help you plan your perfect voyage?</div>
+    </div>
+    <div class="chat-suggestions" id="chatSugs">
+      <button class="chat-sug" onclick="sendSug(this)" data-en="Fleet & Vessels" data-es="Flota y Embarcaciones">Fleet & Vessels</button>
+      <button class="chat-sug" onclick="sendSug(this)" data-en="Pricing" data-es="Precios">Pricing</button>
+      <button class="chat-sug" onclick="sendSug(this)" data-en="How to Book" data-es="Cómo Reservar">How to Book</button>
+      <button class="chat-sug" onclick="sendSug(this)" data-en="Catering Options" data-es="Opciones de Catering">Catering Options</button>
+    </div>
+    <div class="chat-typing" id="chatTyping" style="display:none" data-en="Concierge is typing..." data-es="Escribiendo...">Concierge is typing...</div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button id="chat-send" onclick="sendChat()" aria-label="Send">➤</button>
+    </div>
+  </div>
+  <div id="chat-bubble" onclick="toggleChat()" aria-label="Open chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </div>
+</div>
+
+
+<!-- ══════════════ LUXURY OVERLAYS ══════════════ -->
+<div id="pageWipe" aria-hidden="true">
+  <div class="wave-layer l1"></div>
+  <div class="wave-layer l2"></div>
+  <div class="wipe-yacht">
+    <svg viewBox="0 0 200 110" fill="none">
+      <path d="M96 8 96 62" stroke="#E8D4A8" stroke-width="2"/>
+      <path d="M96 10 C70 30 62 48 60 62 L94 62 Z" fill="#F5EBD8"/>
+      <path d="M100 14 C124 32 132 48 134 62 L100 62 Z" fill="#E8D4A8"/>
+      <path d="M40 68 L160 68 L146 86 C120 92 80 92 54 86 Z" fill="#C9A96E"/>
+      <path d="M20 96 Q60 88 100 96 T200 96" stroke="rgba(232,212,168,.5)" stroke-width="1.6"/>
+    </svg>
+  </div>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <figure class="lb-figure">
+    <img id="lbImg" src="" alt="Gallery image" decoding="async"/>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- Cinematic video player overlay (for the video gallery) -->
+<div id="vidPlayer" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="vp-close" aria-label="Close">×</button>
+  <div class="vp-frame">
+    <video id="vpVideo" playsinline controls preload="auto"></video>
+  </div>
+</div>
+
+<button id="audioToggle" aria-label="Toggle ocean ambience" title="Ocean ambience">
+  <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+  </svg>
+  <span class="bars"><i></i><i></i><i></i></span>
+</button>
+
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
